@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% block title %}PQBuilder{% endblock %}</title>
+
+  <!-- Tailwind CDN (JIT) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { DEFAULT: '#ff6200' } }
+        }
+      }
+    };
+  </script>
+  <link rel="icon" href="data:,">
+  <style>
+    .badge { @apply inline-block text-xs px-2 py-0.5 rounded border border-neutral-300; }
+    .badge-pk { @apply badge bg-emerald-50 border-emerald-300 text-emerald-700; }
+    .badge-fk { @apply badge bg-sky-50 border-sky-300 text-sky-700; }
+    .badge-idx{ @apply badge bg-amber-50 border-amber-300 text-amber-700; }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-neutral-50 text-neutral-900">
+  <header class="border-b bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4">
+      <div class="font-bold text-lg">PQBuilder</div>
+      <div class="ml-auto flex items-center gap-2">
+        <a href="/" class="text-sm hover:text-brand">Home</a>
+        <span class="text-neutral-400">•</span>
+        <a href="#" class="text-sm hover:text-brand">Docs</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-4">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

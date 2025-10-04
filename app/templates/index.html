@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}PQBuilder – Visual Query{% endblock %}
+
+{% block content %}
+<!-- Controls -->
+<div class="mb-3 flex flex-wrap items-center gap-3">
+  <div class="flex items-center gap-2">
+    <label class="text-sm text-neutral-600">Base table</label>
+    <select id="fromTable" class="border rounded px-2 py-1"></select>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <label class="text-sm text-neutral-600">Join mode</label>
+    <button id="joinToggle" class="px-3 py-1 rounded border bg-neutral-50 hover:bg-neutral-100">OFF</button>
+    <label class="text-sm text-neutral-600">Type</label>
+    <select id="joinType" class="border rounded px-2 py-1">
+      <option>INNER</option>
+      <option>LEFT</option>
+      <option>RIGHT</option>
+      <option>FULL</option>
+    </select>
+    <button id="clearJoins" class="px-3 py-1 rounded border hover:bg-neutral-50">Clear joins</button>
+  </div>
+
+  <div class="ml-auto flex items-center gap-2">
+    <button id="reloadSchema" class="px-3 py-1 rounded border hover:bg-neutral-50">Reload schema</button>
+  </div>
+</div>
+
+<!-- TABLES laid out side-by-side -->
+<section class="border rounded-lg bg-white p-3 overflow-x-auto">
+  <h2 class="font-semibold mb-2">Tables (click columns to select • join mode: click A then B)</h2>
+  <div id="tablesGrid" class="grid grid-flow-col auto-cols-[minmax(240px,1fr)] gap-3"></div>
+</section>
+
+<!-- Bottom: selection/filters + SQL/results -->
+<div class="grid grid-cols-12 gap-4 mt-4">
+  <!-- Selection & Joins -->
+  <section class="col-span-5 bg-white border rounded-lg p-3">
+    <h3 class="font-semibold">Selected columns</h3>
+    <ul id="selectedCols" class="mt-2 text-sm list-disc pl-5"></ul>
+
+    <div class="mt-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-semibold">Joins</h3>
+        <span id="joinHint" class="text-xs text-neutral-500"></span>
+      </div>
+      <ul id="joinList" class="mt-2 text-sm list-disc pl-5"></ul>
+    </div>
+
+    <div class="mt-4 grid grid-cols-2 gap-2">
+      <div>
+        <label class="text-xs text-neutral-500">Order by (raw expr)</label>
+        <input id="orderBy" placeholder="requests.date_submitted DESC" class="w-full border rounded px-2 py-1">
+      </div>
+      <div>
+        <label class="text-xs text-neutral-500">Limit</label>
+        <input id="limit" type="number" value="200" min="1" class="w-full border rounded px-2 py-1">
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="text-xs text-neutral-500">Filters (AND-joined; one per line, use :params)</label>
+      <textarea id="filters" rows="4" class="w-full border rounded px-2 py-1" placeholder="requests.date_submitted_ts >= :d1&#10;incidents.status = :s"></textarea>
+      <div class="mt-2 grid grid-cols-2 gap-2">
+        <input id="paramKeys" class="border rounded px-2 py-1" placeholder="d1,s">
+        <input id="paramVals" class="border rounded px-2 py-1" placeholder="2024-01-01,FAILED">
+      </div>
+    </div>
+
+    <div class="mt-4 flex gap-2">
+      <button id="btnBuild" class="px-3 py-1 rounded bg-brand text-white hover:opacity-90">Build SQL</button>
+      <button id="btnRun" class="px-3 py-1 rounded border hover:bg-neutral-50">Run</button>
+      <button id="clearSel" class="px-3 py-1 rounded border hover:bg-neutral-50 ml-auto">Clear selection</button>
+    </div>
+  </section>
+
+  <!-- SQL + Results -->
+  <section class="col-span-7 bg-white border rounded-lg p-3">
+    <h3 class="font-semibold">Query</h3>
+    <pre id="sqlOut" class="mt-2 text-xs bg-neutral-50 border rounded p-2 overflow-auto max-h-64"></pre>
+
+    <div class="mt-4">
+      <h3 class="font-semibold">Results</h3>
+      <div id="resultInfo" class="text-xs text-neutral-500 mt-1"></div>
+      <div class="mt-2 overflow-auto">
+        <table id="results" class="text-xs w-full border border-neutral-200">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/app.js"></script>
+{% endblock %}

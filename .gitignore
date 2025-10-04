@@ -1,0 +1,11 @@
+*.sw*
+*.orig
+.vscode/
+.DS_Store
+#roles/itm
+#roles/reboot
+#roles/tsm
+#roles/ansible-role-ntp
+docker-compose.yml
+.venv/
+.env
